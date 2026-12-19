@@ -1,0 +1,303 @@
+
+.find-help-page {
+  min-height: 100vh;
+  background: #F4EBDD;
+  padding-bottom: 60px;
+}
+
+/* PAGE HEADING */
+
+.find-help-heading {
+  background: #172B3A;
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.find-help-heading h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.find-help-heading p {
+  color: #F4EBDD;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* SEARCH SECTION */
+
+.help-search {
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 0 25px;
+  display: flex;
+  gap: 15px;
+  box-sizing: border-box;
+}
+
+.help-search input,
+.help-search select {
+  flex: 1;
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.help-search input:focus,
+.help-search select:focus {
+  border-color: #D97745;
+}
+
+.help-search button {
+  padding: 15px 30px;
+  background: #D97745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.help-search button:hover {
+  background: #bd6034;
+}
+
+/* NGO REQUIREMENT CARDS */
+
+.ngo-list {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  box-sizing: border-box;
+}
+
+.ngo-card {
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(23, 43, 58, 0.08);
+  min-width: 0;
+}
+
+.urgency {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.high {
+  background: #FCE5DF;
+  color: #B94B32;
+}
+
+.medium {
+  background: #FFF0D5;
+  color: #9A681B;
+}
+
+.ngo-card h2 {
+  color: #172B3A;
+  font-size: 21px;
+  margin: 18px 0 10px;
+}
+
+.ngo-location {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+.ngo-card > p:not(.ngo-location) {
+  color: #172B3A;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.ngo-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.ngo-items span {
+  background: #F4EBDD;
+  color: #172B3A;
+  padding: 8px 10px;
+  border-radius: 5px;
+  font-size: 13px;
+}
+
+.ngo-card button {
+  width: 100%;
+  padding: 12px;
+  background: #172B3A;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.ngo-card button:hover {
+  background: #D97745;
+}
+
+/* NGO DETAILS POPUP */
+
+.ngo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(23, 43, 58, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 1000;
+  box-sizing: border-box;
+}
+
+.ngo-modal-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 30px;
+  background: white;
+  padding: 35px;
+  border-radius: 14px;
+  width: 100%;
+  max-width: 950px;
+  max-height: 85vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.ngo-details h2 {
+  color: #172B3A;
+  margin: 20px 0 10px;
+}
+
+.ngo-details h3,
+.ngo-location-map h3 {
+  color: #172B3A;
+  margin: 25px 0 15px;
+}
+
+.ngo-details p {
+  color: #666;
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.close-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: #172B3A;
+  z-index: 10;
+}
+
+.demo-note {
+  font-size: 12px;
+  margin-top: 20px;
+}
+
+/* POPUP MAP */
+
+.ngo-location-map .map-section {
+  padding: 0;
+  background: white;
+}
+
+.ngo-location-map .real-map-container {
+  box-shadow: none;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.ngo-location-map .real-map {
+  height: 350px;
+  width: 100%;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .ngo-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ngo-modal-content {
+    gap: 20px;
+    padding: 28px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .find-help-heading {
+    padding: 40px 18px;
+  }
+
+  .find-help-heading h1 {
+    font-size: 30px;
+  }
+
+  .find-help-heading p {
+    font-size: 14px;
+  }
+
+  .help-search {
+    flex-direction: column;
+    margin: 30px auto;
+    padding: 0 18px;
+  }
+
+  .help-search button {
+    width: 100%;
+  }
+
+  .ngo-list {
+    grid-template-columns: 1fr;
+    padding: 0 18px;
+    margin-top: 30px;
+  }
+
+  .ngo-card {
+    padding: 23px;
+  }
+
+  .ngo-modal {
+    padding: 12px;
+  }
+
+  .ngo-modal-content {
+    grid-template-columns: 1fr;
+    padding: 25px 18px;
+    gap: 10px;
+    max-height: 92vh;
+  }
+
+  .ngo-details {
+    padding-top: 15px;
+  }
+
+  .ngo-location-map .real-map {
+    height: 280px;
+  }
+}
+

@@ -1,0 +1,282 @@
+
+.about-page {
+  background: #F4EBDD;
+  color: #172B3A;
+  padding-bottom: 60px;
+  overflow-x: hidden;
+}
+
+/* HERO */
+
+.about-hero {
+  min-height: 350px;
+  background:
+    linear-gradient(
+      rgba(23, 43, 58, 0.75),
+      rgba(23, 43, 58, 0.75)
+    ),
+    url("../assets/warmconnect-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 10%;
+  box-sizing: border-box;
+}
+
+.about-hero p {
+  color: #D6B77A;
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.about-hero h1 {
+  color: white;
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.about-hero span {
+  color: #F4EBDD;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* INTRO */
+
+.about-intro {
+  max-width: 1100px;
+  margin: 75px auto;
+  padding: 0 25px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.about-tag {
+  color: #D97745;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.about-intro-text h2 {
+  font-size: 34px;
+  margin: 15px 0 20px;
+}
+
+.about-intro-text p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 15px;
+}
+
+.about-intro-image img {
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 14px;
+  display: block;
+}
+
+/* MISSION AND VISION */
+
+.about-mission {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  max-width: 1050px;
+  margin: 70px auto;
+  padding: 0 25px;
+  box-sizing: border-box;
+}
+
+.mission-card {
+  background: #172B3A;
+  padding: 40px;
+  border-radius: 12px;
+  color: white;
+}
+
+.mission-card span {
+  color: #D6B77A;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.mission-card h2 {
+  margin: 18px 0;
+  font-size: 25px;
+}
+
+.mission-card p {
+  color: #E4E4E4;
+  line-height: 1.8;
+}
+
+/* DIFFERENCE */
+
+.about-difference {
+  text-align: center;
+  padding: 55px 8%;
+}
+
+.about-difference h2 {
+  font-size: 32px;
+  margin: 15px 0 35px;
+}
+
+.difference-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.difference-card {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 12px;
+  text-align: left;
+}
+
+.difference-card h3 {
+  color: #172B3A;
+  margin-bottom: 15px;
+}
+
+.difference-card p {
+  color: #777;
+  line-height: 1.7;
+}
+
+/* BOTTOM */
+
+.about-bottom {
+  margin: 60px 8% 0;
+  padding: 55px 25px;
+  background: #D97745;
+  color: white;
+  text-align: center;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.about-bottom h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.about-bottom p {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .about-intro {
+    gap: 30px;
+  }
+
+  .about-intro-text h2 {
+    font-size: 29px;
+  }
+
+  .difference-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .about-hero {
+    min-height: 300px;
+    padding: 45px 25px;
+  }
+
+  .about-hero p {
+    font-size: 11px;
+    letter-spacing: 2px;
+  }
+
+  .about-hero h1 {
+    font-size: 34px;
+  }
+
+  .about-hero span {
+    font-size: 14px;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    margin: 45px auto;
+    padding: 0 20px;
+    gap: 25px;
+  }
+
+  .about-intro-text h2 {
+    font-size: 27px;
+  }
+
+  .about-intro-text p {
+    font-size: 14px;
+  }
+
+  .about-intro-image img {
+    height: 260px;
+  }
+
+  .about-mission {
+    grid-template-columns: 1fr;
+    margin: 45px auto;
+    padding: 0 20px;
+    gap: 18px;
+  }
+
+  .mission-card {
+    padding: 28px;
+  }
+
+  .mission-card h2 {
+    font-size: 22px;
+  }
+
+  .about-difference {
+    padding: 40px 20px;
+  }
+
+  .about-difference h2 {
+    font-size: 26px;
+  }
+
+  .difference-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .difference-card {
+    padding: 25px;
+  }
+
+  .about-bottom {
+    margin: 35px 20px 0;
+    padding: 35px 20px;
+  }
+
+  .about-bottom h2 {
+    font-size: 24px;
+  }
+
+  .about-bottom p {
+    font-size: 14px;
+  }
+}

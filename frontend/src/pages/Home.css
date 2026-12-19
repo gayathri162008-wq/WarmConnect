@@ -1,0 +1,203 @@
+
+.hero {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 60px 8%;
+  box-sizing: border-box;
+
+  background-image:
+    linear-gradient(
+      to right,
+      rgba(23, 43, 58, 0.88),
+      rgba(23, 43, 58, 0.30)
+    ),
+    url("../assets/warmconnect-hero.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  color: white;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-tag,
+.section-tag {
+  color: #D6B77A;
+  letter-spacing: 3px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.hero-content h1 {
+  font-size: 58px;
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.hero-description {
+  font-size: 18px;
+  line-height: 1.7;
+  color: #F4EBDD;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 18px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.donate-btn,
+.help-btn {
+  padding: 14px 25px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.donate-btn {
+  background: #D97745;
+  color: white;
+}
+
+.help-btn {
+  background: transparent;
+  color: white;
+  border: 1px solid white;
+}
+
+.donate-btn:hover {
+  background: #bd6034;
+}
+
+.help-btn:hover {
+  background: white;
+  color: #172B3A;
+}
+
+/* WHY WARMCONNECT SECTION */
+
+.why-section {
+  background: #F4EBDD;
+  padding: 65px 8%;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.section-heading {
+  max-width: 650px;
+  margin: 0 auto 35px;
+}
+
+.section-heading h2 {
+  color: #172B3A;
+  font-size: 36px;
+  margin: 15px 0;
+}
+
+.section-heading p {
+  color: #666;
+  line-height: 1.7;
+}
+
+.section-tag {
+  color: #D97745;
+}
+
+.why-content {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1100px;
+  margin: 40px auto 0;
+}
+
+.why-content div {
+  background: white;
+  padding: 30px 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(23, 43, 58, 0.07);
+  transition: transform 0.3s;
+}
+
+.why-content div:hover {
+  transform: translateY(-6px);
+}
+
+.why-content h3 {
+  color: #172B3A;
+  margin-bottom: 12px;
+}
+
+.why-content p {
+  color: #666;
+  line-height: 1.7;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero {
+    min-height: 80vh;
+    padding: 55px 6%;
+  }
+
+  .hero-content h1 {
+    font-size: 46px;
+  }
+
+  .why-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 75vh;
+    padding: 45px 7%;
+    background-position: 60% center;
+  }
+
+  .hero-content h1 {
+    font-size: 36px;
+  }
+
+  .hero-description {
+    font-size: 16px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .donate-btn,
+  .help-btn {
+    width: 100%;
+    max-width: 220px;
+  }
+
+  .why-section {
+    padding: 50px 6%;
+  }
+
+  .section-heading h2 {
+    font-size: 28px;
+  }
+
+  .why-content {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}
+

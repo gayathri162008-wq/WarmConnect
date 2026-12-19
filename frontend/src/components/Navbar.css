@@ -1,0 +1,95 @@
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 7%;
+  background-color: #172B3A;
+  color: white;
+  gap: 25px;
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #D6B77A;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.nav-links a,
+.login-btn {
+  text-decoration: none;
+  color: white;
+  font-size: 14px;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.login-btn:hover {
+  color: #D97745;
+}
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  white-space: nowrap;
+}
+
+.register-btn {
+  text-decoration: none;
+  background-color: #D97745;
+  color: white;
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: background 0.3s ease;
+}
+
+.register-btn:hover {
+  background-color: #bd6034;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .navbar {
+    padding: 18px 4%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 18px;
+    padding: 20px 15px;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 14px 20px;
+  }
+
+  .nav-buttons {
+    justify-content: center;
+  }
+}
+

@@ -1,0 +1,315 @@
+
+.ngo-page {
+  background: #F4EBDD;
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* HEADING */
+
+.ngo-heading {
+  background: #172B3A;
+  color: white;
+  text-align: center;
+  padding: 55px 20px;
+}
+
+.ngo-heading > p {
+  color: #D6B77A;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.ngo-heading h1 {
+  font-size: 38px;
+  margin: 12px 0;
+}
+
+.ngo-heading span {
+  color: #eee;
+  font-size: 15px;
+}
+
+/* FORM CONTAINER */
+
+.ngo-form-container {
+  max-width: 1100px;
+  margin: 50px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 45px;
+  align-items: start;
+}
+
+/* LEFT INFORMATION */
+
+.ngo-form-info {
+  padding: 25px 10px;
+}
+
+.ngo-form-info h2 {
+  color: #172B3A;
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.ngo-form-info > p {
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+
+.ngo-info-point {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.ngo-info-point > span {
+  background: #D97745;
+  color: white;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+}
+
+.ngo-info-point h3 {
+  color: #172B3A;
+  margin-bottom: 5px;
+}
+
+.ngo-info-point p {
+  color: #777;
+  font-size: 14px;
+}
+/* NGO DONATION IMAGE */
+
+.ngo-info-image {
+  width: 100%;
+  margin-top: 35px;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.ngo-info-image img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+  transition: transform 0.4s ease;
+}
+
+.ngo-info-image img:hover {
+  transform: scale(1.03);
+}
+
+/* FORM CARD */
+
+.ngo-form-card {
+  background: white;
+  padding: 35px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(23, 43, 58, 0.08);
+}
+
+.ngo-form-card h2 {
+  color: #172B3A;
+  margin-bottom: 8px;
+}
+
+.ngo-form-card > p {
+  color: #777;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.ngo-form-card form {
+  display: flex;
+  flex-direction: column;
+}
+
+.ngo-form-card label {
+  color: #172B3A;
+  font-weight: 600;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.ngo-form-card input,
+.ngo-form-card select,
+.ngo-form-card textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 18px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ngo-form-card input:focus,
+.ngo-form-card select:focus,
+.ngo-form-card textarea:focus {
+  border-color: #D97745;
+}
+
+.ngo-form-card button {
+  background: #D97745;
+  color: white;
+  border: none;
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.ngo-form-card button:hover {
+  background: #bd6135;
+}
+
+/* PUBLISHED REQUIREMENTS */
+
+.published-requirements {
+  max-width: 1100px;
+  margin: 65px auto 0;
+  padding: 0 20px;
+}
+
+.published-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.published-heading > p {
+  color: #D97745;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.published-heading h2 {
+  color: #172B3A;
+  font-size: 30px;
+  margin-top: 10px;
+}
+
+.empty-requirements {
+  background: white;
+  padding: 45px 20px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.empty-requirements span {
+  font-size: 35px;
+}
+
+.empty-requirements h3 {
+  color: #172B3A;
+  margin: 15px 0 8px;
+}
+
+.empty-requirements p {
+  color: #777;
+  font-size: 14px;
+}
+
+.requirement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.requirement-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(23, 43, 58, 0.06);
+}
+
+.ngo-priority {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.ngo-priority.high {
+  background: #fce4e4;
+  color: #b34b4b;
+}
+
+.ngo-priority.medium {
+  background: #fff0dc;
+  color: #b36b20;
+}
+
+.ngo-priority.low {
+  background: #e0f2e5;
+  color: #267342;
+}
+
+.requirement-card h3 {
+  color: #172B3A;
+  margin: 18px 0 10px;
+}
+
+.requirement-card h4 {
+  color: #D97745;
+  margin: 18px 0 8px;
+}
+
+.requirement-card p {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.requirement-description {
+  line-height: 1.5;
+}
+
+.ngo-demo-note {
+  font-size: 11px !important;
+  color: #999 !important;
+  margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 800px) {
+  .ngo-form-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .requirement-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .ngo-heading h1 {
+    font-size: 29px;
+  }
+
+  .ngo-form-card {
+    padding: 22px;
+  }
+
+  .requirement-grid {
+    grid-template-columns: 1fr;
+  }
+}
