@@ -9,12 +9,13 @@ function VolunteerPortal() {
 
   const token = localStorage.getItem("warmconnectToken");
 
+  // Fetch volunteer tasks
   const fetchTasks = async () => {
     try {
       setLoading(true);
 
       const response = await fetch(
-        "${API_BASE_URL}/api/fulfillments/volunteer",
+        `${API_BASE_URL}/api/fulfillments/volunteer`,
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -29,6 +30,8 @@ function VolunteerPortal() {
       }
 
       setTasks(result.data || []);
+      setError("");
+
     } catch (err) {
       setError(err.message);
     } finally {
@@ -40,6 +43,7 @@ function VolunteerPortal() {
     fetchTasks();
   }, []);
 
+  // Update task status
   const updateStatus = async (taskId, status) => {
     try {
       setMessage("");
@@ -65,6 +69,7 @@ function VolunteerPortal() {
 
       setMessage(result.message);
       await fetchTasks();
+
     } catch (err) {
       setError(err.message);
     }
@@ -76,16 +81,25 @@ function VolunteerPortal() {
 
   return (
     <div style={{ maxWidth: "1000px", margin: "40px auto", padding: "20px" }}>
+
       <h1>Volunteer Portal</h1>
+
       <p>Manage your collection and delivery tasks.</p>
 
-      {message && <p style={{ color: "green" }}>{message}</p>}
-      {error && <p style={{ color: "red" }}>{error}</p>}
+      {message && (
+        <p style={{ color: "green" }}>{message}</p>
+      )}
+
+      {error && (
+        <p style={{ color: "red" }}>{error}</p>
+      )}
 
       {tasks.length === 0 ? (
         <h3>No tasks assigned yet.</h3>
       ) : (
+
         tasks.map((task) => (
+
           <div
             key={task._id}
             style={{
@@ -95,23 +109,58 @@ function VolunteerPortal() {
               marginTop: "20px"
             }}
           >
+
             <h2>{task.donation?.item || "Winter Essentials"}</h2>
 
-            <p><strong>Quantity:</strong> {task.quantity}</p>
-            <p><strong>Donor:</strong> {task.donor?.name || "Donor"}</p>
-            <p><strong>Collection Location:</strong> {task.donor?.location || "Not available"}</p>
-            <p><strong>NGO:</strong> {task.ngo?.name || "NGO"}</p>
-            <p><strong>Delivery Location:</strong> {task.ngo?.location || "Not available"}</p>
-            <p><strong>Status:</strong> {task.status.toUpperCase()}</p>
+            <p>
+              <strong>Quantity:</strong> {task.quantity}
+            </p>
 
+            <p>
+              <strong>Donor:</strong> {task.donor?.name || "Donor"}
+            </p>
+
+            <p>
+              <strong>Collection Location:</strong>{" "}
+              {task.donor?.location || "Not available"}
+            </p>
+
+            <p>
+              <strong>NGO:</strong> {task.ngo?.name || "NGO"}
+            </p>
+
+            <p>
+              <strong>Delivery Location:</strong>{" "}
+              {task.ngo?.location || "Not available"}
+            </p>
+
+            <p>
+              <strong>Status:</strong> {task.status.toUpperCase()}
+            </p>
+
+            {/* Accept task */}
             {task.status === "assigned" && (
-              <button onClick={() => updateStatus(task._id, "collected")}>
+              <button
+                onClick={() => updateStatus(task._id, "accepted")}
+              >
+                Accept Task
+              </button>
+            )}
+
+            {/* Mark as collected */}
+            {task.status === "accepted" && (
+              <button
+                onClick={() => updateStatus(task._id, "collected")}
+              >
                 Mark as Collected
               </button>
             )}
 
+            {/* Mark as delivered */}
             {task.status === "collected" && (
-              <button onClick={() => updateStatus(task._id, "delivered")}>
+              <button
+                onClick={() => updateStatus(task._id, "delivered")}
+              >
                 Mark as Delivered
               </button>
             )}
@@ -127,13 +176,18 @@ function VolunteerPortal() {
                 Delivery successfully confirmed!
               </p>
             )}
+
           </div>
         ))
       )}
 
-      <button onClick={fetchTasks} style={{ marginTop: "20px" }}>
+      <button
+        onClick={fetchTasks}
+        style={{ marginTop: "20px" }}
+      >
         Refresh Tasks
       </button>
+
     </div>
   );
 }

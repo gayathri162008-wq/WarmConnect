@@ -43,6 +43,7 @@ const fulfillmentSchema = new mongoose.Schema(
             enum: [
                 "pending",
                 "assigned",
+                "accepted",
                 "collected",
                 "delivered",
                 "confirmed"

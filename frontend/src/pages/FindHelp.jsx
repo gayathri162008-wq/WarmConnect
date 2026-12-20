@@ -9,9 +9,12 @@ function FindHelp() {
   const [selectedNgo, setSelectedNgo] = useState(null);
 
   const [requirements, setRequirements] = useState([]);
+  const [coordinatesByLocation, setCoordinatesByLocation] = useState({});
+
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  // Fetch NGO requirements
   useEffect(() => {
     async function fetchRequirements() {
       try {
@@ -51,14 +54,79 @@ function FindHelp() {
     fetchRequirements();
   }, []);
 
+  // Convert NGO locations into map coordinates
+  useEffect(() => {
+    if (requirements.length === 0) return;
+
+    let cancelled = false;
+
+    async function getCoordinates() {
+      const locations = [
+        ...new Set(
+          requirements
+            .map((requirement) => requirement.location?.trim())
+            .filter(Boolean)
+        ),
+      ];
+
+      const coordinates = {};
+
+      for (const location of locations) {
+        try {
+          const query = /india/i.test(location)
+            ? location
+            : `${location}, India`;
+
+          const response = await fetch(
+            `https://photon.komoot.io/api/?q=${encodeURIComponent(query)}&limit=1`
+          );
+
+          if (!response.ok) continue;
+
+          const result = await response.json();
+
+          // Photon returns coordinates as [longitude, latitude]
+          const point = result.features?.[0]?.geometry?.coordinates;
+
+          if (
+            point &&
+            Number.isFinite(point[0]) &&
+            Number.isFinite(point[1])
+          ) {
+            coordinates[location] = [point[1], point[0]];
+          }
+
+          // Small delay between location searches
+          await new Promise((resolve) => setTimeout(resolve, 300));
+
+        } catch (err) {
+          console.error("Unable to locate:", location, err);
+        }
+      }
+
+      if (!cancelled) {
+        setCoordinatesByLocation(coordinates);
+      }
+    }
+
+    getCoordinates();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [requirements]);
+
+  // Prepare NGO details
   const ngos = requirements.map((requirement) => {
     const remaining =
       requirement.quantityNeeded - requirement.quantityFulfilled;
 
+    const location = requirement.location?.trim() || "";
+
     return {
       id: requirement._id,
       name: requirement.ngo?.name || "Registered NGO",
-      location: requirement.location,
+      location,
       urgency:
         requirement.urgency.charAt(0).toUpperCase() +
         requirement.urgency.slice(1) +
@@ -70,10 +138,13 @@ function FindHelp() {
       remaining,
       description: requirement.description,
       status: requirement.status,
-      position: null,
+
+      // Coordinates obtained from Photon
+      position: coordinatesByLocation[location] || null,
     };
   });
 
+  // Search and filter NGOs
   const filteredNgos = ngos.filter((ngo) => {
     const matchesSearch =
       ngo.location.toLowerCase().includes(searchText.toLowerCase()) ||
@@ -97,7 +168,6 @@ function FindHelp() {
       </section>
 
       <section className="help-search">
-
         <input
           type="text"
           placeholder="Search by NGO or city..."
@@ -123,12 +193,9 @@ function FindHelp() {
         >
           Search
         </button>
-
       </section>
 
-      {loading && (
-        <p>Loading NGO requirements...</p>
-      )}
+      {loading && <p>Loading NGO requirements...</p>}
 
       {!loading && error && (
         <p className="no-results">{error}</p>
@@ -136,11 +203,8 @@ function FindHelp() {
 
       {!loading && !error && (
         <section className="ngo-list">
-
           {filteredNgos.length > 0 ? (
-
             filteredNgos.map((ngo) => (
-
               <div className="ngo-card" key={ngo.id}>
 
                 <span className={`urgency ${ngo.level}`}>
@@ -173,27 +237,21 @@ function FindHelp() {
                 </button>
 
               </div>
-
             ))
-
           ) : (
-
             <p className="no-results">
               No matching NGO requirements found.
             </p>
-
           )}
-
         </section>
       )}
 
+      {/* NGO requirement popup */}
       {selectedNgo && (
-
         <div
           className="ngo-modal"
           onClick={() => setSelectedNgo(null)}
         >
-
           <div
             className="ngo-modal-content"
             onClick={(e) => e.stopPropagation()}
@@ -218,43 +276,38 @@ function FindHelp() {
 
               <h3>Winter Essentials Required</h3>
 
-              <p><strong>Item:</strong> {selectedNgo.item}</p>
-
               <p>
-                <strong>Total Required:</strong>{" "}
-                {selectedNgo.quantityNeeded}
+                <strong>Item:</strong> {selectedNgo.item}
               </p>
 
               <p>
-                <strong>Already Fulfilled:</strong>{" "}
-                {selectedNgo.quantityFulfilled}
+                <strong>Total Required:</strong> {selectedNgo.quantityNeeded}
               </p>
 
               <p>
-                <strong>Still Needed:</strong>{" "}
-                {selectedNgo.remaining}
+                <strong>Already Fulfilled:</strong> {selectedNgo.quantityFulfilled}
               </p>
 
               <p>
-                <strong>Status:</strong>{" "}
-                {selectedNgo.status}
+                <strong>Still Needed:</strong> {selectedNgo.remaining}
+              </p>
+
+              <p>
+                <strong>Status:</strong> {selectedNgo.status}
               </p>
 
               {selectedNgo.description && (
                 <p>
-                  <strong>Description:</strong>{" "}
-                  {selectedNgo.description}
+                  <strong>Description:</strong> {selectedNgo.description}
                 </p>
               )}
 
             </div>
-
           </div>
-
         </div>
-
       )}
 
+      {/* Winter shortage map */}
       {!loading && !error && (
         <NeedMap locations={filteredNgos} />
       )}

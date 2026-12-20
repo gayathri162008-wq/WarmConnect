@@ -56,3 +56,34 @@
     height: 320px;
   }
 }
+/* Custom urgency markers */
+.need-map-marker {
+  background: transparent;
+  border: none;
+}
+
+.need-map-marker div {
+  width: 18px;
+  height: 18px;
+  border: 3px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+/* Map legend */
+.map-legend {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #172B3A;
+}
+
+.map-note {
+  text-align: center;
+  margin-top: 12px;
+  color: #777;
+  font-size: 13px;
+}
