@@ -10,6 +10,9 @@ function Donate() {
     message: "",
   });
 
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [imagePreview, setImagePreview] = useState("");
+
   const [message, setMessage] = useState("");
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -21,6 +24,28 @@ function Donate() {
       ...formData,
       [name]: value,
     });
+
+    setMessage("");
+    setSuccess(false);
+  }
+
+  function handleImageChange(e) {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setMessage("Please select a valid image.");
+      return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+      setMessage("Image size must be less than 5 MB.");
+      return;
+    }
+
+    setSelectedImage(file);
+    setImagePreview(URL.createObjectURL(file));
 
     setMessage("");
     setSuccess(false);
@@ -42,18 +67,23 @@ function Donate() {
     setLoading(true);
 
     try {
+      const donationData = new FormData();
+
+      donationData.append("item", formData.item);
+      donationData.append("quantity", Number(formData.quantity));
+      donationData.append("location", formData.location);
+      donationData.append("description", formData.message);
+
+      if (selectedImage) {
+        donationData.append("image", selectedImage);
+      }
+
       const response = await fetch("http://localhost:5000/api/donations", {
         method: "POST",
         headers: {
-          "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
         },
-        body: JSON.stringify({
-          item: formData.item,
-          quantity: Number(formData.quantity),
-          location: formData.location,
-          description: formData.message,
-        }),
+        body: donationData,
       });
 
       const result = await response.json();
@@ -72,6 +102,9 @@ function Donate() {
         location: "",
         message: "",
       });
+
+      setSelectedImage(null);
+      setImagePreview("");
 
     } catch (error) {
       setMessage("Unable to connect to the server. Please try again.");
@@ -176,6 +209,29 @@ function Donate() {
               onChange={handleChange}
             />
 
+            <label>Donation Image (Optional)</label>
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+            />
+
+            {imagePreview && (
+              <div>
+                <img
+                  src={imagePreview}
+                  alt="Donation preview"
+                  style={{
+                    width: "150px",
+                    height: "120px",
+                    objectFit: "cover",
+                    marginTop: "10px",
+                    borderRadius: "8px",
+                  }}
+                />
+              </div>
+            )}
+
             <button type="submit" disabled={loading}>
               {loading ? "Submitting..." : "Submit Donation"}
             </button>
@@ -196,4 +252,3 @@ function Donate() {
 }
 
 export default Donate;
-

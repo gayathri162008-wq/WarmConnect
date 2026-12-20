@@ -1,8 +1,6 @@
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
-const fulfillmentRoutes = require("./routes/fulfillmentRoutes");
-const dashboardRoutes = require("./routes/dashboardRoutes");
 require("dotenv").config();
 
 const app = express();
@@ -12,6 +10,9 @@ const authRoutes = require("./routes/authRoutes");
 const donationRoutes = require("./routes/donationRoutes");
 const requirementRoutes = require("./routes/requirementRoutes");
 const matchRoutes = require("./routes/matchRoutes");
+const fulfillmentRoutes = require("./routes/fulfillmentRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes");
+const imageRoutes = require("./routes/imageRoutes");
 
 // Middleware
 app.use(cors());
@@ -23,12 +24,14 @@ app.use("/api/donations", donationRoutes);
 app.use("/api/requirements", requirementRoutes);
 app.use("/api/matches", matchRoutes);
 app.use("/api/fulfillments", fulfillmentRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/images", imageRoutes);
 
 // Home route
 app.get("/", (req, res) => {
     res.send("Welcome to WarmConnect Backend!");
 });
-app.use("/api/dashboard", dashboardRoutes);
+
 // Start server
 const startServer = async () => {
     try {
