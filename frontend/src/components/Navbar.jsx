@@ -1,8 +1,46 @@
-
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import "./Navbar.css";
 
 function Navbar() {
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("warmconnectUser")) || null;
+    } catch {
+      return null;
+    }
+  });
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const updateUser = () => {
+      try {
+        setUser(JSON.parse(localStorage.getItem("warmconnectUser")) || null);
+      } catch {
+        setUser(null);
+      }
+    };
+
+    window.addEventListener("warmconnectAuthChanged", updateUser);
+
+    return () => {
+      window.removeEventListener("warmconnectAuthChanged", updateUser);
+    };
+  }, []);
+
+  function handleLogout() {
+    localStorage.removeItem("warmconnectToken");
+    localStorage.removeItem("warmconnectUser");
+
+    setUser(null);
+    navigate("/login");
+  }
+
+  const role = user?.role
+    ? user.role.toUpperCase()
+    : "";
+
   return (
     <nav className="navbar">
 
@@ -18,15 +56,32 @@ function Navbar() {
       </div>
 
       <div className="nav-buttons">
-        {/* <Link to="/ngo-portal">NGO Portal</Link> */}
-        <Link to="/login" className="login-btn">
-          Login
-        </Link>
 
+        {user ? (
+          <>
+            <span className="role-badge">
+              {role}
+            </span>
 
-        <Link to="/register" className="register-btn">
-          Register
-        </Link>
+            <button
+              className="logout-btn"
+              onClick={handleLogout}
+            >
+              Logout
+            </button>
+          </>
+        ) : (
+          <>
+            <Link to="/login" className="login-btn">
+              Login
+            </Link>
+
+            <Link to="/register" className="register-btn">
+              Register
+            </Link>
+          </>
+        )}
+
       </div>
 
     </nav>

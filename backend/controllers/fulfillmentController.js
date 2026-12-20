@@ -83,6 +83,31 @@ const getNGOFulfillments = async (req, res) => {
 };
 
 
+// Donor views their fulfillment records
+const getDonorFulfillments = async (req, res) => {
+    try {
+        const fulfillments = await Fulfillment.find({
+            donor: req.user.userId
+        })
+            .populate("ngo", "name location")
+            .populate("donation", "item quantity")
+            .sort({ createdAt: -1 });
+
+        res.status(200).json({
+            success: true,
+            count: fulfillments.length,
+            data: fulfillments
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+
 // Volunteer views assigned tasks
 const getVolunteerTasks = async (req, res) => {
     try {
@@ -225,6 +250,7 @@ const confirmDelivery = async (req, res) => {
 module.exports = {
     assignVolunteer,
     getNGOFulfillments,
+    getDonorFulfillments,
     getVolunteerTasks,
     updateVolunteerStatus,
     confirmDelivery

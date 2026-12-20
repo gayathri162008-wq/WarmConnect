@@ -4,6 +4,7 @@ const router = express.Router();
 const {
     assignVolunteer,
     getNGOFulfillments,
+    getDonorFulfillments,
     getVolunteerTasks,
     updateVolunteerStatus,
     confirmDelivery
@@ -18,6 +19,14 @@ router.get(
     protect,
     allowRoles("ngo"),
     getNGOFulfillments
+);
+
+// Donor views fulfillment records
+router.get(
+    "/donor",
+    protect,
+    allowRoles("donor"),
+    getDonorFulfillments
 );
 
 // NGO assigns a volunteer

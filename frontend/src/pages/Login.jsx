@@ -1,15 +1,51 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Login.css";
 
 function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleSubmit(e) {
+  const navigate = useNavigate();
+
+  async function handleSubmit(e) {
     e.preventDefault();
-    alert("Login authentication will be connected with the backend soon!");
+
+    setMessage("");
+    setLoading(true);
+
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ email, password })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        setMessage(result.message || "Login failed. Please check your details.");
+        return;
+      }
+
+      // Store authentication details
+      localStorage.setItem("warmconnectToken", result.token);
+      localStorage.setItem("warmconnectUser", JSON.stringify(result.data));
+      window.dispatchEvent(new Event("warmconnectAuthChanged"));
+      setMessage("Login successful!");
+
+      navigate("/dashboard");
+
+    } catch (error) {
+      setMessage("Unable to connect to the server. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -57,8 +93,10 @@ function Login() {
               required
             />
 
-            <button type="submit">
-              Login
+            {message && <p>{message}</p>}
+
+            <button type="submit" disabled={loading}>
+              {loading ? "Logging in..." : "Login"}
             </button>
 
           </form>

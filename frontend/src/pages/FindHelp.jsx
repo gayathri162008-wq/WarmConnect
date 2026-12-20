@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./FindHelp.css";
 import NeedMap from "../components/NeedMap";
 
@@ -8,54 +8,88 @@ function FindHelp() {
   const [selectedItem, setSelectedItem] = useState("");
   const [selectedNgo, setSelectedNgo] = useState(null);
 
-  const ngos = [
-    {
-      name: "Hope Foundation",
-      location: "Kukatpally, Hyderabad",
-      urgency: "High Priority",
-      level: "high",
-      items: ["Blankets: 50", "Sweaters: 30"],
-      categories: ["Blankets", "Sweaters"],
-      position: [17.4849, 78.4138],
-    },
-    {
-      name: "Helping Hands NGO",
-      location: "Miyapur, Hyderabad",
-      urgency: "Medium Priority",
-      level: "medium",
-      items: ["Jackets: 25", "Blankets: 40"],
-      categories: ["Jackets", "Blankets"],
-      position: [17.4968, 78.3568],
-    },
-    {
-      name: "Care & Share Foundation",
-      location: "Bachupally, Hyderabad",
-      urgency: "High Priority",
-      level: "high",
-      items: ["Sweaters: 60", "Winter Kits: 20"],
-      categories: ["Sweaters", "Winter Kits"],
-      position: [17.5449, 78.3850],
-    },
-  ];
+  const [requirements, setRequirements] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  // SEARCH AND FILTER
+  // Fetch real NGO requirements
+  useEffect(() => {
+    async function fetchRequirements() {
+      try {
+        const token = localStorage.getItem("warmconnectToken");
 
+        if (!token) {
+          setError("Please login to view NGO requirements.");
+          setLoading(false);
+          return;
+        }
+
+        const response = await fetch(
+          "http://localhost:5000/api/requirements",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          setError(result.message || "Unable to load requirements.");
+          return;
+        }
+
+        setRequirements(result.data || []);
+
+      } catch (err) {
+        setError("Unable to connect to the server.");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchRequirements();
+  }, []);
+
+  // Convert backend data into display data
+  const ngos = requirements.map((requirement) => {
+    const remaining =
+      requirement.quantityNeeded - requirement.quantityFulfilled;
+
+    return {
+      id: requirement._id,
+      name: requirement.ngo?.name || "Registered NGO",
+      location: requirement.location,
+      urgency:
+        requirement.urgency.charAt(0).toUpperCase() +
+        requirement.urgency.slice(1) +
+        " Priority",
+      level: requirement.urgency,
+      item: requirement.item,
+      quantityNeeded: requirement.quantityNeeded,
+      quantityFulfilled: requirement.quantityFulfilled,
+      remaining,
+      description: requirement.description,
+      status: requirement.status,
+      position: null,
+    };
+  });
+
+  // Search and filter
   const filteredNgos = ngos.filter((ngo) => {
     const matchesSearch =
       ngo.location.toLowerCase().includes(searchText.toLowerCase()) ||
       ngo.name.toLowerCase().includes(searchText.toLowerCase());
 
     const matchesItem =
-      selectedItem === "" ||
-      ngo.categories.includes(selectedItem);
+      selectedItem === "" || ngo.item === selectedItem;
 
     return matchesSearch && matchesItem;
   });
 
   return (
     <div className="find-help-page">
-
-      {/* PAGE HEADING */}
 
       <section className="find-help-heading">
         <h1>Find Winter Support</h1>
@@ -64,8 +98,6 @@ function FindHelp() {
           winter essentials in your area.
         </p>
       </section>
-
-      {/* SEARCH SECTION */}
 
       <section className="help-search">
 
@@ -85,6 +117,7 @@ function FindHelp() {
           <option value="Sweaters">Sweaters</option>
           <option value="Jackets">Jackets</option>
           <option value="Winter Kits">Winter Kits</option>
+          <option value="Other">Other</option>
         </select>
 
         <button
@@ -96,57 +129,71 @@ function FindHelp() {
 
       </section>
 
-      {/* NGO CARDS */}
+      {/* Loading */}
+      {loading && (
+        <p>Loading NGO requirements...</p>
+      )}
 
-      <section className="ngo-list">
+      {/* Error */}
+      {!loading && error && (
+        <p className="no-results">{error}</p>
+      )}
 
-        {filteredNgos.length > 0 ? (
+      {/* NGO Cards */}
+      {!loading && !error && (
+        <section className="ngo-list">
 
-          filteredNgos.map((ngo, index) => (
+          {filteredNgos.length > 0 ? (
 
-            <div className="ngo-card" key={index}>
+            filteredNgos.map((ngo) => (
 
-              <span className={`urgency ${ngo.level}`}>
-                {ngo.urgency}
-              </span>
+              <div className="ngo-card" key={ngo.id}>
 
-              <h2>{ngo.name}</h2>
+                <span className={`urgency ${ngo.level}`}>
+                  {ngo.urgency}
+                </span>
 
-              <p className="ngo-location">
-                📍 {ngo.location}
-              </p>
+                <h2>{ngo.name}</h2>
 
-              <p>Winter Essentials Needed</p>
+                <p className="ngo-location">
+                  📍 {ngo.location}
+                </p>
 
-              <div className="ngo-items">
-                {ngo.items.map((item, i) => (
-                  <span key={i}>{item}</span>
-                ))}
+                <p>Winter Essentials Needed</p>
+
+                <div className="ngo-items">
+                  <span>
+                    {ngo.item}: {ngo.remaining} remaining
+                  </span>
+                </div>
+
+                <p>
+                  Fulfilled: {ngo.quantityFulfilled} / {ngo.quantityNeeded}
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setSelectedNgo(ngo)}
+                >
+                  View Requirements
+                </button>
+
               </div>
 
-              <button
-                type="button"
-                onClick={() => setSelectedNgo(ngo)}
-              >
-                View Requirements
-              </button>
+            ))
 
-            </div>
+          ) : (
 
-          ))
+            <p className="no-results">
+              No matching NGO requirements found.
+            </p>
 
-        ) : (
+          )}
 
-          <p className="no-results">
-            No matching NGO requirements found.
-          </p>
+        </section>
+      )}
 
-        )}
-
-      </section>
-
-      {/* NGO DETAILS AND LOCATION POPUP */}
-
+      {/* NGO Details Popup */}
       {selectedNgo && (
 
         <div
@@ -166,8 +213,6 @@ function FindHelp() {
               ×
             </button>
 
-            {/* LEFT SIDE: NGO DETAILS */}
-
             <div className="ngo-details">
 
               <span className={`urgency ${selectedNgo.level}`}>
@@ -180,23 +225,34 @@ function FindHelp() {
 
               <h3>Winter Essentials Required</h3>
 
-              {selectedNgo.items.map((item, index) => (
-                <p key={index}>• {item}</p>
-              ))}
+              <p><strong>Item:</strong> {selectedNgo.item}</p>
 
-              <p className="demo-note">
-                Sample requirement data for demonstration.
+              <p>
+                <strong>Total Required:</strong>{" "}
+                {selectedNgo.quantityNeeded}
               </p>
 
-            </div>
+              <p>
+                <strong>Already Fulfilled:</strong>{" "}
+                {selectedNgo.quantityFulfilled}
+              </p>
 
-            {/* RIGHT SIDE: LOCATION MAP */}
+              <p>
+                <strong>Still Needed:</strong>{" "}
+                {selectedNgo.remaining}
+              </p>
 
-            <div className="ngo-location-map">
+              <p>
+                <strong>Status:</strong>{" "}
+                {selectedNgo.status}
+              </p>
 
-              <h3>NGO Location</h3>
-
-              <NeedMap selectedLocation={selectedNgo} />
+              {selectedNgo.description && (
+                <p>
+                  <strong>Description:</strong>{" "}
+                  {selectedNgo.description}
+                </p>
+              )}
 
             </div>
 
@@ -206,13 +262,12 @@ function FindHelp() {
 
       )}
 
-      {/* MAIN FILTERED MAP */}
-
-      <NeedMap locations={filteredNgos} />
+      {!loading && !error && (
+        <NeedMap locations={filteredNgos} />
+      )}
 
     </div>
   );
 }
 
 export default FindHelp;
-

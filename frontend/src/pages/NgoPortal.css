@@ -313,3 +313,140 @@
     grid-template-columns: 1fr;
   }
 }
+/* VOLUNTEER ASSIGNMENT AND DELIVERY */
+
+.fulfillment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.fulfillment-card {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(23, 43, 58, 0.06);
+}
+
+.fulfillment-card h3 {
+  color: #172B3A;
+  margin: 18px 0;
+}
+
+.fulfillment-card h4 {
+  color: #D97745;
+  margin: 15px 0 10px;
+}
+
+.fulfillment-card p {
+  color: #666;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.fulfillment-status {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.fulfillment-status.pending {
+  background: #fff0dc;
+  color: #b36b20;
+}
+
+.fulfillment-status.assigned {
+  background: #e4edff;
+  color: #315d9b;
+}
+
+.fulfillment-status.collected {
+  background: #e0f2e5;
+  color: #267342;
+}
+
+.fulfillment-status.delivered {
+  background: #e8e1fa;
+  color: #6846a5;
+}
+
+.fulfillment-status.confirmed {
+  background: #d8f3dc;
+  color: #1b7136;
+}
+
+.volunteer-assignment select {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.fulfillment-card button {
+  width: 100%;
+  background: #D97745;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.fulfillment-card button:hover {
+  background: #bd6135;
+}
+
+.fulfillment-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.assigned-volunteer {
+  background: #F4EBDD;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.delivery-complete {
+  color: #267342 !important;
+  font-weight: bold;
+}
+
+.fulfillment-message {
+  background: #e0f2e5;
+  color: #267342;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.fulfillment-error {
+  background: #fce4e4;
+  color: #b34b4b;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* RESPONSIVE FULFILLMENT CARDS */
+
+@media (max-width: 800px) {
+  .fulfillment-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 550px) {
+  .fulfillment-grid {
+    grid-template-columns: 1fr;
+  }
+}

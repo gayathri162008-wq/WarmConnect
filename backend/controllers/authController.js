@@ -6,7 +6,6 @@ const registerUser = async (req, res) => {
     try {
         const { name, email, password, role, phone, location } = req.body;
 
-        // Check required fields
         if (!name || !email || !password || !role || !phone || !location) {
             return res.status(400).json({
                 success: false,
@@ -14,7 +13,6 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Check valid role
         if (!["donor", "ngo", "volunteer"].includes(role)) {
             return res.status(400).json({
                 success: false,
@@ -22,7 +20,6 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Check whether email already exists
         const existingUser = await User.findOne({ email });
 
         if (existingUser) {
@@ -32,7 +29,6 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Create new user
         const user = new User({
             name,
             email,
@@ -71,7 +67,6 @@ const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        // Check required fields
         if (!email || !password) {
             return res.status(400).json({
                 success: false,
@@ -79,7 +74,6 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Find user
         const user = await User.findOne({ email });
 
         if (!user) {
@@ -89,7 +83,6 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Compare password
         const isMatch = await user.comparePassword(password);
 
         if (!isMatch) {
@@ -99,7 +92,6 @@ const loginUser = async (req, res) => {
             });
         }
 
-        // Generate JWT token
         const token = jwt.sign(
             {
                 userId: user._id,
@@ -111,7 +103,6 @@ const loginUser = async (req, res) => {
             }
         );
 
-        // Send login response
         res.status(200).json({
             success: true,
             message: "Login successful",
@@ -135,8 +126,33 @@ const loginUser = async (req, res) => {
 };
 
 
+// GET REGISTERED VOLUNTEERS (NGO ONLY)
+const getVolunteers = async (req, res) => {
+    try {
+        const volunteers = await User.find({
+            role: "volunteer"
+        })
+            .select("name email phone location")
+            .sort({ name: 1 });
+
+        res.status(200).json({
+            success: true,
+            count: volunteers.length,
+            data: volunteers
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: error.message
+        });
+    }
+};
+
+
 // EXPORT FUNCTIONS
 module.exports = {
     registerUser,
-    loginUser
+    loginUser,
+    getVolunteers
 };

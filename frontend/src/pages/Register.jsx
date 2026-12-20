@@ -1,16 +1,22 @@
-
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import "./Register.css";
 
 function Register() {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
     confirmPassword: "",
     role: "",
+    phone: "",
+    location: "",
   });
+
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -21,23 +27,51 @@ function Register() {
     });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setMessage("");
 
     if (formData.password !== formData.confirmPassword) {
-      alert("Passwords do not match!");
+      setMessage("Passwords do not match!");
       return;
     }
 
-    alert("Registration will be connected to the backend soon!");
+    setLoading(true);
 
-    setFormData({
-      name: "",
-      email: "",
-      password: "",
-      confirmPassword: "",
-      role: "",
-    });
+    try {
+      const response = await fetch("http://localhost:5000/api/auth/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password,
+          role: formData.role,
+          phone: formData.phone,
+          location: formData.location,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        setMessage(result.message || "Registration failed. Please try again.");
+        return;
+      }
+
+      setMessage("Account created successfully! Redirecting to Login...");
+
+      setTimeout(() => {
+        navigate("/login");
+      }, 1500);
+
+    } catch (error) {
+      setMessage("Unable to connect to the server. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -87,6 +121,26 @@ function Register() {
               required
             />
 
+            <label>Phone Number</label>
+            <input
+              type="tel"
+              name="phone"
+              placeholder="Enter your phone number"
+              value={formData.phone}
+              onChange={handleChange}
+              required
+            />
+
+            <label>Location</label>
+            <input
+              type="text"
+              name="location"
+              placeholder="Enter your city or area"
+              value={formData.location}
+              onChange={handleChange}
+              required
+            />
+
             <label>Password</label>
             <input
               type="password"
@@ -117,13 +171,15 @@ function Register() {
               required
             >
               <option value="">Select account type</option>
-              <option value="Donor">Donor</option>
-              <option value="NGO">NGO</option>
-              <option value="Volunteer">Volunteer</option>
+              <option value="donor">Donor</option>
+              <option value="ngo">NGO</option>
+              <option value="volunteer">Volunteer</option>
             </select>
 
-            <button type="submit">
-              Create Account
+            {message && <p>{message}</p>}
+
+            <button type="submit" disabled={loading}>
+              {loading ? "Creating Account..." : "Create Account"}
             </button>
 
           </form>

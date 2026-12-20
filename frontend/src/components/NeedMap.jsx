@@ -1,4 +1,3 @@
-
 import {
   MapContainer,
   TileLayer,
@@ -23,13 +22,18 @@ const customIcon = L.icon({
 });
 
 function NeedMap({ locations = [], selectedLocation }) {
+
   const mapLocation = selectedLocation
     ? [selectedLocation]
     : locations;
 
-  const center = selectedLocation
-    ? selectedLocation.position
-    : [17.505, 78.39];
+  // Only show markers when valid coordinates exist
+  const validLocations = mapLocation.filter(
+    (location) =>
+      Array.isArray(location.position) &&
+      location.position.length === 2 &&
+      location.position.every(Number.isFinite)
+  );
 
   return (
     <section className="map-section">
@@ -43,38 +47,49 @@ function NeedMap({ locations = [], selectedLocation }) {
       )}
 
       <div className="real-map-container">
+
         <MapContainer
-          key={selectedLocation?.name || "all-locations"}
-          center={center}
-          zoom={selectedLocation ? 15 : 12}
+          center={[17.505, 78.39]}
+          zoom={11}
           scrollWheelZoom={true}
           className="real-map"
         >
+
           <TileLayer
             attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           />
 
-          {mapLocation.map((location, index) => (
+          {validLocations.map((location) => (
+
             <Marker
-              key={index}
+              key={location.id || location.name}
               position={location.position}
               icon={customIcon}
             >
+
               <Popup>
                 <strong>{location.name}</strong>
                 <br />
                 {location.location}
               </Popup>
+
             </Marker>
+
           ))}
 
         </MapContainer>
+
       </div>
+
+      {validLocations.length === 0 && (
+        <p>
+          NGO map markers will appear when location coordinates are available.
+        </p>
+      )}
 
     </section>
   );
 }
 
 export default NeedMap;
-
