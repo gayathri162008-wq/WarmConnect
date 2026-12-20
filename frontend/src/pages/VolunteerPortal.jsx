@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
+import API_BASE_URL from "../api";
 
 function VolunteerPortal() {
   const [tasks, setTasks] = useState([]);
@@ -13,7 +14,7 @@ function VolunteerPortal() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/fulfillments/volunteer",
+        "${API_BASE_URL}/api/fulfillments/volunteer",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -45,7 +46,7 @@ function VolunteerPortal() {
       setError("");
 
       const response = await fetch(
-        `http://localhost:5000/api/fulfillments/${taskId}/status`,
+        `${API_BASE_URL}/api/fulfillments/${taskId}/status`,
         {
           method: "PUT",
           headers: {

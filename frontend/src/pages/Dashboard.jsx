@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../api";
 import "./Dashboard.css";
 
 function Dashboard() {
@@ -17,9 +18,8 @@ function Dashboard() {
           throw new Error("Please log in to view your dashboard.");
         }
 
-        // Fetch dashboard statistics
         const statsResponse = await fetch(
-          "http://localhost:5000/api/dashboard/stats",
+          `${API_BASE_URL}/api/dashboard/stats`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -36,7 +36,6 @@ function Dashboard() {
         setStats(statsResult.data);
         setRole(statsResult.role);
 
-        // Fetch fulfillment records based on role
         let endpoint = "";
 
         if (statsResult.role === "donor") {
@@ -49,7 +48,7 @@ function Dashboard() {
 
         if (endpoint) {
           const fulfillmentResponse = await fetch(
-            `http://localhost:5000${endpoint}`,
+            `${API_BASE_URL}${endpoint}`,
             {
               headers: {
                 Authorization: `Bearer ${token}`,
@@ -83,13 +82,13 @@ function Dashboard() {
       { title: "Total Donations", value: stats.totalDonations ?? 0, icon: "🎁" },
       { title: "Blankets Donated", value: stats.totalBlanketsDonated ?? 0, icon: "🧣" },
       { title: "Available Blankets", value: stats.availableBlankets ?? 0, icon: "📦" },
-      { title: "Allocated Blankets", value: stats.allocatedBlankets ?? 0, icon: "❤️" },
+      { title: "Allocated Blankets", value: stats.allocatedBlankets ?? 0, icon: "🤝" },
     ],
 
     ngo: [
       { title: "Total Requirements", value: stats.totalRequirements ?? 0, icon: "📋" },
       { title: "Blankets Needed", value: stats.totalBlanketsNeeded ?? 0, icon: "🧣" },
-      { title: "Blankets Fulfilled", value: stats.totalBlanketsFulfilled ?? 0, icon: "❤️" },
+      { title: "Blankets Fulfilled", value: stats.totalBlanketsFulfilled ?? 0, icon: "🤝" },
       { title: "Pending Deliveries", value: stats.pendingDeliveries ?? 0, icon: "🚚" },
       { title: "Completed Deliveries", value: stats.completedDeliveries ?? 0, icon: "✅" },
     ],
@@ -121,8 +120,6 @@ function Dashboard() {
         </span>
       </section>
 
-      {/* STATISTICS */}
-
       <section className="dashboard-stats">
         {(dashboardData[role] || []).map((stat, index) => (
           <div className="stat-card" key={index}>
@@ -134,8 +131,6 @@ function Dashboard() {
           </div>
         ))}
       </section>
-
-      {/* RECENT DONATIONS */}
 
       <section className="dashboard-content">
 
@@ -180,8 +175,6 @@ function Dashboard() {
             </div>
           )}
         </div>
-
-        {/* DONATION JOURNEY */}
 
         <div className="impact-timeline">
           <h2>Donation Journey</h2>

@@ -1,5 +1,5 @@
-
 import { useEffect, useState } from "react";
+import API_BASE_URL from "../api";
 import "./FindHelp.css";
 import NeedMap from "../components/NeedMap";
 
@@ -12,7 +12,6 @@ function FindHelp() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch real NGO requirements
   useEffect(() => {
     async function fetchRequirements() {
       try {
@@ -25,7 +24,7 @@ function FindHelp() {
         }
 
         const response = await fetch(
-          "http://localhost:5000/api/requirements",
+          `${API_BASE_URL}/api/requirements`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -52,7 +51,6 @@ function FindHelp() {
     fetchRequirements();
   }, []);
 
-  // Convert backend data into display data
   const ngos = requirements.map((requirement) => {
     const remaining =
       requirement.quantityNeeded - requirement.quantityFulfilled;
@@ -76,7 +74,6 @@ function FindHelp() {
     };
   });
 
-  // Search and filter
   const filteredNgos = ngos.filter((ngo) => {
     const matchesSearch =
       ngo.location.toLowerCase().includes(searchText.toLowerCase()) ||
@@ -129,17 +126,14 @@ function FindHelp() {
 
       </section>
 
-      {/* Loading */}
       {loading && (
         <p>Loading NGO requirements...</p>
       )}
 
-      {/* Error */}
       {!loading && error && (
         <p className="no-results">{error}</p>
       )}
 
-      {/* NGO Cards */}
       {!loading && !error && (
         <section className="ngo-list">
 
@@ -193,7 +187,6 @@ function FindHelp() {
         </section>
       )}
 
-      {/* NGO Details Popup */}
       {selectedNgo && (
 
         <div

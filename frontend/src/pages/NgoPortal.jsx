@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+﻿import { useState, useEffect } from "react";
+import API_BASE_URL from "../api";
 import "./NgoPortal.css";
 import donationImage from "../assets/image.png";
 
@@ -38,7 +39,7 @@ function NgoPortal() {
 
       // Fetch NGO requirements
       const response = await fetch(
-        "http://localhost:5000/api/requirements/my",
+        `${API_BASE_URL}/api/requirements/my`,
         { headers }
       );
 
@@ -56,7 +57,7 @@ function NgoPortal() {
         requirementList.map(async (requirement) => {
           try {
             const matchResponse = await fetch(
-              `http://localhost:5000/api/matches/${requirement._id}`,
+              `${API_BASE_URL}/api/matches/${requirement._id}`,
               { headers }
             );
 
@@ -98,8 +99,8 @@ function NgoPortal() {
 
       // Fetch registered volunteers and NGO fulfillment records
       const [volunteerResponse, fulfillmentResponse] = await Promise.all([
-        fetch("http://localhost:5000/api/auth/volunteers", { headers }),
-        fetch("http://localhost:5000/api/fulfillments/ngo", { headers }),
+        fetch(`${API_BASE_URL}/api/auth/volunteers`, { headers }),
+        fetch(`${API_BASE_URL}/api/fulfillments/ngo`, { headers }),
       ]);
 
       const volunteerData = await volunteerResponse.json();
@@ -155,7 +156,7 @@ function NgoPortal() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/api/requirements",
+        `${API_BASE_URL}/api/requirements`,
         {
           method: "POST",
           headers: {
@@ -243,7 +244,7 @@ function NgoPortal() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/matches/${requirementId}/accept`,
+        `${API_BASE_URL}/api/matches/${requirementId}/accept`,
         {
           method: "POST",
           headers: {
@@ -305,7 +306,7 @@ function NgoPortal() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/fulfillments/${fulfillmentId}/assign`,
+        `${API_BASE_URL}/api/fulfillments/${fulfillmentId}/assign`,
         {
           method: "PUT",
           headers: {
@@ -342,7 +343,7 @@ function NgoPortal() {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/fulfillments/${fulfillmentId}/confirm`,
+        `${API_BASE_URL}/api/fulfillments/${fulfillmentId}/confirm`,
         {
           method: "PUT",
           headers: {
@@ -529,7 +530,7 @@ function NgoPortal() {
         ) : requirements.length === 0 ? (
 
           <div className="empty-requirements">
-            <span>📋</span>
+            <span>ðŸ“‹</span>
             <h3>No requirements published yet</h3>
             <p>
               Your submitted winter requirements will appear here.
@@ -562,7 +563,7 @@ function NgoPortal() {
 
                   <h3>{requirement.item}</h3>
 
-                  <p>📍 {requirement.location}</p>
+                  <p>ðŸ“ {requirement.location}</p>
 
                   <h4>Requirement Progress</h4>
 
@@ -598,7 +599,7 @@ function NgoPortal() {
 
                   {requirement.status === "fulfilled" ? (
 
-                    <p>✅ This requirement has been completely fulfilled!</p>
+                    <p>âœ… This requirement has been completely fulfilled!</p>
 
                   ) : matchingDonations.length === 0 ? (
 
@@ -713,7 +714,7 @@ function NgoPortal() {
         {fulfillments.length === 0 ? (
 
           <div className="empty-requirements">
-            <span>📦</span>
+            <span>ðŸ“¦</span>
             <h3>No accepted donations yet</h3>
             <p>
               Once you accept a donor contribution, its fulfillment
@@ -880,7 +881,7 @@ function NgoPortal() {
                 {fulfillment.status === "confirmed" && (
 
                   <p className="delivery-complete">
-                    ✅ Delivery successfully confirmed!
+                    âœ… Delivery successfully confirmed!
                   </p>
 
                 )}

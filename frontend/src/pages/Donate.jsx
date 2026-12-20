@@ -1,4 +1,5 @@
 import { useState } from "react";
+import API_BASE_URL from "../api";
 import "./Donate.css";
 import donateImage from "../assets/donate-support.png";
 
@@ -78,7 +79,7 @@ function Donate() {
         donationData.append("image", selectedImage);
       }
 
-      const response = await fetch("http://localhost:5000/api/donations", {
+      const response = await fetch(`${API_BASE_URL}/api/donations`, {
         method: "POST",
         headers: {
           Authorization: `Bearer ${token}`,
